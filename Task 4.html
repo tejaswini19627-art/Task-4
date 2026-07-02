@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Task 04 - To Do App</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#1d1b2f;color:#fff;display:flex;justify-content:center;align-items:center;height:100vh}
+.box{width:420px;background:#2b2940;padding:20px;border-radius:12px}
+h2{text-align:center;margin-bottom:15px}
+input,button{padding:10px;border:none;border-radius:5px}
+#task,#date{width:100%;margin:5px 0}
+button{background:#00c8ff;color:#000;font-weight:bold;cursor:pointer;width:100%;margin:5px 0}
+ul{list-style:none;margin-top:10px;max-height:280px;overflow:auto}
+li{background:#3b3856;padding:10px;margin:8px 0;border-radius:6px;display:flex;justify-content:space-between;align-items:center}
+.done{text-decoration:line-through;color:#9f9}
+span{font-size:12px;color:#ccc;display:block}
+.actions button{width:auto;padding:5px 8px;margin-left:4px}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>📝 To-Do App</h2>
+
+<input id="task" placeholder="Enter task">
+<input id="date" type="datetime-local">
+<button onclick="add()">Add Task</button>
+
+<ul id="list"></ul>
+
+</div>
+
+<script>
+let t=JSON.parse(localStorage.t||"[]"),e=-1;
+
+save=()=>localStorage.t=JSON.stringify(t);
+
+show=()=>{
+list.innerHTML="";
+t.forEach((x,i)=>{
+list.innerHTML+=`
+<li class="${x.d?'done':''}">
+<div>
+<b>${x.n}</b>
+<span>${x.dt||''}</span>
+</div>
+<div class="actions">
+<button onclick="done(${i})">✔</button>
+<button onclick="edit(${i})">✏</button>
+<button onclick="del(${i})">🗑</button>
+</div>
+</li>`;
+});
+save();
+}
+
+add=()=>{
+if(!task.value)return alert("Enter Task");
+let o={n:task.value,dt:date.value,d:false};
+if(e>-1){t[e]=o;e=-1;}
+else t.push(o);
+task.value=date.value="";
+show();
+}
+
+done=i=>{
+t[i].d=!t[i].d;
+show();
+}
+
+edit=i=>{
+task.value=t[i].n;
+date.value=t[i].dt;
+e=i;
+}
+
+del=i=>{
+t.splice(i,1);
+show();
+}
+
+show();
+</script>
+
+</body>
+</html>
